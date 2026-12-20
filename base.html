@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CivicSphere helps citizens understand Maharashtra government certificate services, prepare documents and find official application links.">
+  <meta name="theme-color" content="#102b46">
+  <title>{{ page_title or 'CivicSphere' }} | CivicSphere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</head>
+<body>
+  <div class="topline"><div class="container topline-inner"><span><span class="status-dot"></span> Citizen guidance for Maharashtra services</span><a href="{{ official_portal }}" target="_blank" rel="noopener noreferrer">Official portal <span aria-hidden="true">↗</span></a></div></div>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="{{ url_for('home') }}" aria-label="CivicSphere home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 25V12.5L16 6l10 6.5V25H6Z"/><path d="M11 25v-8h10v8M13 12h6M16 9v6"/></svg></span>
+        <span class="brand-name">Civic<span>Sphere</span><small>KNOW YOUR SERVICES</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-menu-toggle><span></span><span></span><span></span></button>
+      <nav class="main-nav" data-nav>
+        <a class="nav-link {% if request.endpoint in ['home'] %}active{% endif %}" href="{{ url_for('home') }}">Home</a>
+        <a class="nav-link {% if request.endpoint in ['certificates', 'certificate_detail'] %}active{% endif %}" href="{{ url_for('certificates') }}">Certificates</a>
+        <a class="nav-link {% if request.endpoint == 'about' %}active{% endif %}" href="{{ url_for('about') }}">About</a>
+        {% if current_user %}
+          <a class="nav-link nav-dashboard" href="{{ url_for('dashboard') }}">My dashboard</a>
+          <a class="nav-profile" href="{{ url_for('profile') }}"><span class="avatar-mini">{{ current_user['name'][0]|upper }}</span><span>Profile</span></a>
+          <form class="nav-logout" method="post" action="{{ url_for('logout') }}"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button type="submit" class="text-button">Sign out</button></form>
+        {% else %}
+          <a class="nav-link sign-in-link" href="{{ url_for('login') }}">Sign in</a>
+          <a class="button button-small button-primary" href="{{ url_for('register') }}">Create account <span aria-hidden="true">→</span></a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}<div class="container flash-wrap" aria-live="polite">{% for category, message in messages %}<div class="flash flash-{{ category }}"><span>{{ message }}</span><button type="button" aria-label="Dismiss message" data-dismiss>×</button></div>{% endfor %}</div>{% endif %}
+  {% endwith %}
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand"><a class="brand brand-light" href="{{ url_for('home') }}"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 25V12.5L16 6l10 6.5V25H6Z"/><path d="M11 25v-8h10v8M13 12h6M16 9v6"/></svg></span><span class="brand-name">Civic<span>Sphere</span><small>KNOW YOUR SERVICES</small></span></a><p>Clear information. Better prepared citizens.</p></div>
+      <div class="footer-links"><strong>Explore</strong><a href="{{ url_for('certificates') }}">Certificates</a><a href="{{ url_for('about') }}">About the project</a><a href="{{ official_portal }}" target="_blank" rel="noopener noreferrer">Aaple Sarkar ↗</a></div>
+      <div class="footer-note"><strong>Important note</strong><p>CivicSphere is an independent educational guidance project. It is not a government website and does not issue certificates or submit applications.</p></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 CivicSphere · Student project</span><span>Made to make public-service information easier to understand.</span></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="not-found"><div class="container"><span class="not-found-code">404</span><h1>This page seems<br><span>to be missing.</span></h1><p>The page may have moved or the address may be incorrect.</p><a class="button button-primary" href="{{ url_for('home') }}">Back to homepage <span>→</span></a></div></section>
+{% endblock %}

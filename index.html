@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero-section">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-line"></span> TECHNOLOGY-ENABLED CITIZEN AWARENESS</div>
+      <h1>Government services,<br><span>made easier to</span> understand.</h1>
+      <p class="hero-lead">Find simple guidance for Maharashtra government certificates. Understand what a certificate is for, what documents you may need, and where to apply officially.</p>
+      <div class="hero-actions"><a class="button button-primary" href="{{ url_for('certificates') }}">Explore certificates <span aria-hidden="true">→</span></a><a class="button button-quiet" href="{{ url_for('about') }}">How CivicSphere works <span aria-hidden="true">↗</span></a></div>
+      <div class="hero-trust"><span class="trust-icon">✓</span><span>Easy-to-follow guidance</span><span class="trust-divider"></span><span class="trust-icon">↗</span><span>Official application links</span></div>
+    </div>
+    <div class="hero-visual" aria-label="Illustration of a certificate and a document checklist">
+      <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+      <div class="visual-spark spark-one">✦</div><div class="visual-spark spark-two">✧</div>
+      <div class="visual-card certificate-paper"><div class="paper-top"><span class="paper-seal">CS</span><span class="paper-lines"><i></i><i></i></span></div><div class="paper-heading">SERVICE GUIDE</div><div class="paper-rule"></div><div class="paper-line long"></div><div class="paper-line medium"></div><div class="paper-line short"></div><div class="paper-stamp">✓</div><div class="paper-footer"><span>DOCUMENT<br>CHECKLIST</span><span class="paper-sign">CivicSphere</span></div></div>
+      <div class="floating-check"><div class="float-title"><span class="float-icon">✓</span><span><b>Stay organised</b><small>Your checklist, in one place</small></span></div><div class="float-progress"><span></span></div><div class="float-caption"><span>Preparation progress</span><b>Simple & clear</b></div></div>
+      <div class="visual-caption"><span class="caption-dot"></span> Your guide to public services</div>
+    </div>
+  </div>
+  <div class="hero-bottom-shape"></div>
+</section>
+
+<section class="quick-strip"><div class="container quick-strip-inner"><div class="quick-stat"><span class="quick-number">04</span><span><b>Certificate guides</b><small>Start with common services</small></span></div><div class="quick-stat"><span class="quick-number">01</span><span><b>Simple place to start</b><small>Understand before you apply</small></span></div><div class="quick-stat"><span class="quick-number">↗</span><span><b>Official destination</b><small>Apply through government channels</small></span></div></div></section>
+
+<section class="section section-services">
+  <div class="container">
+    <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> EXPLORE SERVICES</div><h2>What do you need<br><span>help with today?</span></h2></div><a class="arrow-link" href="{{ url_for('certificates') }}">View all certificates <span>→</span></a></div>
+    <div class="certificate-grid home-certificate-grid">
+      {% for cert in certificates %}
+      <a class="certificate-card" href="{{ url_for('certificate_detail', slug=cert.slug) }}">
+        <div class="card-top"><span class="service-symbol symbol-{{ cert.color }}">{{ cert.symbol }}</span><span class="card-arrow">↗</span></div>
+        <span class="card-category">{{ cert.category }}</span><h3>{{ cert.name }}</h3><p>{{ cert.short }}</p><span class="card-bottom">Explore guide <span>→</span></span>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="more-services"><span>Looking for another certificate?</span><a href="{{ url_for('certificates') }}">Browse the complete directory <span>→</span></a></div>
+  </div>
+</section>
+
+<section class="section how-section">
+  <div class="container how-grid">
+    <div class="how-intro"><div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> A CLEARER WAY FORWARD</div><h2>Know the steps.<br><span>Feel prepared.</span></h2><p>Government processes can feel confusing when information is spread across different places. CivicSphere brings the basic guidance together in one easy-to-follow experience.</p><a class="button button-white" href="{{ url_for('about') }}">Know more about us <span>→</span></a></div>
+    <div class="steps-list">
+      <div class="step-row"><span class="step-number">01</span><div><h3>Choose a certificate</h3><p>Find the certificate that matches the service you are looking for.</p></div><span class="step-check">⌕</span></div>
+      <div class="step-row"><span class="step-number">02</span><div><h3>Understand the requirements</h3><p>Read the purpose, common supporting records and general process.</p></div><span class="step-check">≡</span></div>
+      <div class="step-row"><span class="step-number">03</span><div><h3>Prepare your documents</h3><p>Use your personal checklist to keep track of what you have collected.</p></div><span class="step-check">✓</span></div>
+      <div class="step-row"><span class="step-number">04</span><div><h3>Continue on the official portal</h3><p>Verify the latest instructions and apply through the government channel.</p></div><span class="step-check">↗</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="official-cta"><div class="container official-cta-inner"><div class="official-icon">↗</div><div><span class="cta-kicker">READY FOR THE NEXT STEP?</span><h2>Always verify before you apply.</h2><p>Check current service details, eligibility and application instructions on the official Maharashtra Government portal.</p></div><a class="button button-primary" href="{{ official_portal }}" target="_blank" rel="noopener noreferrer">Visit Aaple Sarkar <span>↗</span></a></div></section>
+{% endblock %}

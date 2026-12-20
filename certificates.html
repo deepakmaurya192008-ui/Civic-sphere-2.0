@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-hero"><div class="container"><div class="eyebrow"><span class="eyebrow-line"></span> CERTIFICATE DIRECTORY</div><h1>Find the guidance<br><span>you are looking for.</span></h1><p>Browse simple explanations for selected Maharashtra government certificates.</p><div class="breadcrumb"><a href="{{ url_for('home') }}">Home</a><span>/</span><b>Certificates</b></div></div></section>
+<section class="section directory-section"><div class="container">
+  <div class="directory-toolbar"><div><h2>Certificate guides <span class="count-pill">{{ certificates|length }} guides</span></h2><p>Choose a guide to understand its purpose and preparation steps.</p></div><label class="search-box"><span class="search-icon">⌕</span><input id="certificate-search" type="search" placeholder="Search certificates..." aria-label="Search certificates"><kbd>⌕</kbd></label></div>
+  <div class="certificate-grid directory-grid" id="certificate-list">
+    {% for cert in certificates %}<a class="certificate-card directory-card" href="{{ url_for('certificate_detail', slug=cert.slug) }}" data-search="{{ (cert.name ~ ' ' ~ cert.short ~ ' ' ~ cert.category)|lower }}"><div class="card-top"><span class="service-symbol symbol-{{ cert.color }}">{{ cert.symbol }}</span><span class="card-arrow">↗</span></div><span class="card-category">{{ cert.category }}</span><h3>{{ cert.name }}</h3><p>{{ cert.short }}</p><span class="card-bottom">Open certificate guide <span>→</span></span></a>{% endfor %}
+  </div>
+  <div class="empty-state" id="empty-state" hidden><span>⌕</span><h3>No matching certificate found</h3><p>Try a different search word or clear the search box.</p></div>
+  <div class="info-banner"><span class="info-symbol">i</span><p><b>Remember:</b> These guides are for general awareness. The official service page is the final source for current eligibility, documents, fees and procedures.</p><a href="{{ official_portal }}" target="_blank" rel="noopener noreferrer">Official portal ↗</a></div>
+</div></section>
+{% endblock %}
